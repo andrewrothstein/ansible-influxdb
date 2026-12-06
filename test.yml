@@ -1,8 +1,10 @@
 ---
-- hosts: all
+- name: Testing andrewrothstein.influxdb
+  hosts: all
   roles:
     - role: '{{ playbook_dir }}'
-- hosts: all
+- name: Testing andrewrothstein.influxdb with a config
+  hosts: all
   roles:
     - role: '{{ playbook_dir }}'
       influxdb_config:

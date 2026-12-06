@@ -1,33 +1,43 @@
 #!/usr/bin/env sh
-DIR=~/Downloads
+set -e
+DIR=$(mktemp -d)
+trap 'rm -rf "$DIR"' EXIT
 APP=influxdb
 MIRROR=https://dl.influxdata.com/${APP}/releases
 
+# this script covers the 1.8.x archive naming and layout
+# (influxdb-<ver>_<os>_<arch>.<ext> unpacking to influxdb-<ver>-1/)
 dl() {
-    local ver=$1
-    local os=$2
-    local arch=$3
-    local archive_type=${4:-tar.gz}
-    local platform="${os}_${arch}"
-    local file=${APP}-${ver}_${platform}.${archive_type}
-    local url=$MIRROR/$file
-    local lfile=$DIR/$file
+    ver=$1
+    os=$2
+    arch=$3
+    archive_type=${4:-tar.gz}
+    platform="${os}_${arch}"
+    file="${APP}-${ver}_${platform}.${archive_type}"
+    url="${MIRROR}/${file}"
+    lfile="${DIR}/${file}"
 
-    if [ ! -e $lfile ];
-    then
-        wget -q -O $lfile $url
+    curl -fsSL --proto '=https' --tlsv1.2 -o "$lfile" "$url"
+    sum=$(sha256sum "$lfile" | awk '{print $1}')
+    rm -f "$lfile"
+    if ! printf '%s' "$sum" | grep -Eq '^[0-9a-f]{64}$'; then
+        echo "bad or missing checksum for ${url}: '${sum}'" >&2
+        exit 1
     fi
-    printf "    # %s\n" $url
-    printf "    %s: sha256:%s\n" $platform $(sha256sum $lfile | awk '{print $1}')
+    printf "    # %s\n" "$url"
+    printf "    %s: sha256:%s\n" "$platform" "$sum"
 }
 
 dl_ver() {
-    local ver=$1
-    printf "  '%s':\n" $ver
-    dl $ver linux amd64
-    dl $ver linux i386
-    dl $ver linux armhf
-    dl $ver windows amd64 zip
+    ver=$1
+    printf "  '%s':\n" "$ver"
+    dl "$ver" linux amd64
+    dl "$ver" linux arm64
+    dl "$ver" linux i386
+    dl "$ver" linux armhf
+    dl "$ver" windows amd64 zip
 }
 
-dl_ver ${1:-1.8.4}
+for v in "${@:-1.8.10}"; do
+    dl_ver "$v"
+done

@@ -7,27 +7,32 @@ galaxy_info:
     - timeseries
     - database
   license: MIT
-  min_ansible_version: 2.0
+  min_ansible_version: '2.0'
   platforms:
     - name: Alpine
       versions:
         - all
-    - name: Archlinux
+    - name: ArchLinux
       versions:
         - all
     - name: Debian
       versions:
         - bookworm
-        - bullseye
+        - trixie
     - name: EL
       versions:
-        - 8
-        - 9
+        - '10'
+        - '9'
     - name: Fedora
       versions:
-        - 37
-        - 38
+        - all
+    - name: Kali
+      versions:
+        - all
     - name: Ubuntu
       versions:
-        - focal
         - jammy
+        - noble
+        - resolute
+  namespace: andrewrothstein
+  role_name: influxdb

@@ -1,8 +1,14 @@
 ---
 influxdb_mirror: https://dl.influxdata.com/influxdb/releases
-influxdb_ver: 1.8.4
+influxdb_ver: 1.8.10
 influxdb_os: linux
-influxdb_arch: amd64
+influxdb_arch_map:
+  aarch64: arm64
+  arm64: arm64
+  armv7l: armhf
+  i386: i386
+  x86_64: amd64
+influxdb_arch: '{{ influxdb_arch_map[ansible_facts["architecture"]] | default("amd64") }}'
 influxdb_patch: '-1'
 
 influxdb_install_parent_dir: /usr/local
@@ -126,3 +132,58 @@ influxdb_checksums:
     linux_armhf: sha256:cce5096bf5812d40e92353bc077359155ddffb9f3bab33ccc1ed82699cf75e73
     # https://dl.influxdata.com/influxdb/releases/influxdb-1.8.4_windows_amd64.zip
     windows_amd64: sha256:09c63a0afc3587a827670504d0354f0926192a046961838c922dbe8bd5a71783
+  '1.8.5':
+    # https://dl.influxdata.com/influxdb/releases/influxdb-1.8.5_linux_amd64.tar.gz
+    linux_amd64: sha256:e7ff8c10cad8f9d268ef3ea8eb616ed2b548715c59be97202df6dc41c88cd012
+    # https://dl.influxdata.com/influxdb/releases/influxdb-1.8.5_linux_arm64.tar.gz
+    linux_arm64: sha256:089b499c90dcd0054d2e31458ed5969831b3c2db8646fb02b286530d6767578f
+    # https://dl.influxdata.com/influxdb/releases/influxdb-1.8.5_linux_i386.tar.gz
+    linux_i386: sha256:f25f68b2ee2413d216d6a1b8383a75fdf62c584a4f2ba6be9f8a1964d803f5f7
+    # https://dl.influxdata.com/influxdb/releases/influxdb-1.8.5_linux_armhf.tar.gz
+    linux_armhf: sha256:ecf9b09110aadacfa4407058b95ccf9ec8e41f24344aa269e3643a2e2a850250
+    # https://dl.influxdata.com/influxdb/releases/influxdb-1.8.5_windows_amd64.zip
+    windows_amd64: sha256:e504ba6a15f01ac20764668c8ef3257f5d52f01f53f36fb3b0108c264e4df61c
+  '1.8.6':
+    # https://dl.influxdata.com/influxdb/releases/influxdb-1.8.6_linux_amd64.tar.gz
+    linux_amd64: sha256:835232c591f8fcf5876be27626e42ebc08643024446878dc25ef481ba719ba16
+    # https://dl.influxdata.com/influxdb/releases/influxdb-1.8.6_linux_arm64.tar.gz
+    linux_arm64: sha256:322f73bbc23aa830f7a927af7eff32cc583ccececcf6d366a503bc99216c6db9
+    # https://dl.influxdata.com/influxdb/releases/influxdb-1.8.6_linux_i386.tar.gz
+    linux_i386: sha256:9fef6874d0eb36fdfd8b333ac644019b6344f367e99d1bcb3190d62b7acb5097
+    # https://dl.influxdata.com/influxdb/releases/influxdb-1.8.6_linux_armhf.tar.gz
+    linux_armhf: sha256:bf77801cc85a9e9f1710f38dc1263b5202e4d8f83c56a53501b033d6ade384a3
+    # https://dl.influxdata.com/influxdb/releases/influxdb-1.8.6_windows_amd64.zip
+    windows_amd64: sha256:d56d457b7039fec37c2309b1808c00509da2d77d212f2cd2ef0a180f485f2e92
+  '1.8.7':
+    # https://dl.influxdata.com/influxdb/releases/influxdb-1.8.7_linux_amd64.tar.gz
+    linux_amd64: sha256:3891f474a0a3aa4dab2402f38936b84632d6339b13de1a5c582a1e884017286e
+    # https://dl.influxdata.com/influxdb/releases/influxdb-1.8.7_linux_arm64.tar.gz
+    linux_arm64: sha256:a0fdb2120c4075d63d540d2966cb58eaac42cc2a94dda00be91f16f1a43f455d
+    # https://dl.influxdata.com/influxdb/releases/influxdb-1.8.7_linux_i386.tar.gz
+    linux_i386: sha256:0e4e300a9ecc46a34aaea46387ad1a03be1a57d7798b73627ba631884fd1251d
+    # https://dl.influxdata.com/influxdb/releases/influxdb-1.8.7_linux_armhf.tar.gz
+    linux_armhf: sha256:d499661391d080b59d513daf0d44eae16b3e9d23625ebb470be184697665c82d
+    # https://dl.influxdata.com/influxdb/releases/influxdb-1.8.7_windows_amd64.zip
+    windows_amd64: sha256:b851be6840d11aa655f498077d93193858ee38cf79e248a9c1972e4c55341756
+  '1.8.9':
+    # https://dl.influxdata.com/influxdb/releases/influxdb-1.8.9_linux_amd64.tar.gz
+    linux_amd64: sha256:e4957295d66733326670cb4eea04fbf79701afbfb5fe0d0e11c04ce390430b63
+    # https://dl.influxdata.com/influxdb/releases/influxdb-1.8.9_linux_arm64.tar.gz
+    linux_arm64: sha256:d2d8f6771bb0cdac61d8350198d5be1e067b9438fa47e3a12be62b4b507a1602
+    # https://dl.influxdata.com/influxdb/releases/influxdb-1.8.9_linux_i386.tar.gz
+    linux_i386: sha256:7062b2bf23178c2bb22dd452ba4b28562cf98dbeaf439805ae2914ebeb92bc9a
+    # https://dl.influxdata.com/influxdb/releases/influxdb-1.8.9_linux_armhf.tar.gz
+    linux_armhf: sha256:cd11563459741950c3de5ba7c3252602dc977a845c6fffd074577b6933ab71fb
+    # https://dl.influxdata.com/influxdb/releases/influxdb-1.8.9_windows_amd64.zip
+    windows_amd64: sha256:8aac83b70f02088f64e99b25884fea5bd4c81780e6f3740aa9ba0e8c3424f0ba
+  '1.8.10':
+    # https://dl.influxdata.com/influxdb/releases/influxdb-1.8.10_linux_amd64.tar.gz
+    linux_amd64: sha256:ba987abac0d4416ae9cea5fa85a3db2f722f7bc868312221cb7a8805928e6c2a
+    # https://dl.influxdata.com/influxdb/releases/influxdb-1.8.10_linux_arm64.tar.gz
+    linux_arm64: sha256:a6e10c02d02db1a34cf662672004c0e42d6021a33cd16666b69d205736ee7f3c
+    # https://dl.influxdata.com/influxdb/releases/influxdb-1.8.10_linux_i386.tar.gz
+    linux_i386: sha256:01c539c3fda6bf5b345e95f5b0ef83bf157ed42a1cda3b68654b0cb76250f8c1
+    # https://dl.influxdata.com/influxdb/releases/influxdb-1.8.10_linux_armhf.tar.gz
+    linux_armhf: sha256:33daa5312a24b82365b98387fd330c574c990260a836fa810604cadc085050c5
+    # https://dl.influxdata.com/influxdb/releases/influxdb-1.8.10_windows_amd64.zip
+    windows_amd64: sha256:cb39cc9505c78c17a96b4250d116772798486b3c86213c757ce09af0ae4f4029
