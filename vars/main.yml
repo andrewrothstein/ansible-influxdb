@@ -4,10 +4,15 @@ influxdb_platform: '{{ influxdb_os }}_{{ influxdb_arch }}'
 influxdb_tgz: influxdb-{{ influxdb_ver }}_{{ influxdb_platform }}.tar.gz
 influxdb_tmp_tgz: '{{ influxdb_tmp_dir | default("/tmp") }}/{{ influxdb_tgz }}'
 influxdb_checksum: '{{ influxdb_checksums[influxdb_ver][influxdb_platform] }}'
-influxdb_tgz_url: '{{ influxdb_mirror }}/{{ influxdb_tgz }}'
-influxdb_name: influxdb-{{ influxdb_ver }}{{ influxdb_patch }}
+
+# since 1.12 each version has its own download directory,
+# and the archive holds the programs and influxdb.conf without the usr and etc directories
+influxdb_flat: '{{ influxdb_ver is version("1.12", ">=") }}'
+influxdb_tgz_url: '{{ influxdb_mirror }}/{{ ("v" ~ influxdb_ver ~ "/") if influxdb_flat | bool else "" }}{{ influxdb_tgz }}'
+influxdb_name: influxdb-{{ influxdb_ver }}{{ "" if influxdb_flat | bool else influxdb_patch }}
 
 influxdb_install_dir: '{{ influxdb_install_parent_dir }}/{{ influxdb_name }}'
 influxdb_link_dir: '{{ influxdb_install_parent_dir }}/influxdb'
+influxdb_bin_dir: '{{ influxdb_link_dir }}{{ "" if influxdb_flat | bool else "/usr/bin" }}'
 
-influxdb_conf_dir: '{{ influxdb_install_dir }}/etc/influxdb'
+influxdb_conf_dir: '{{ influxdb_install_dir }}{{ "" if influxdb_flat | bool else "/etc/influxdb" }}'
