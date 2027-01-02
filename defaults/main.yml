@@ -1,6 +1,6 @@
 ---
 influxdb_mirror: https://dl.influxdata.com/influxdb/releases
-influxdb_ver: 1.8.10
+influxdb_ver: 1.13.2
 influxdb_os: linux
 influxdb_arch_map:
   aarch64: arm64
@@ -9,6 +9,7 @@ influxdb_arch_map:
   i386: i386
   x86_64: amd64
 influxdb_arch: '{{ influxdb_arch_map[ansible_facts["architecture"]] | default("amd64") }}'
+# only part of the directory name inside 1.8 and older archives
 influxdb_patch: '-1'
 
 influxdb_install_parent_dir: /usr/local
@@ -187,3 +188,28 @@ influxdb_checksums:
     linux_armhf: sha256:33daa5312a24b82365b98387fd330c574c990260a836fa810604cadc085050c5
     # https://dl.influxdata.com/influxdb/releases/influxdb-1.8.10_windows_amd64.zip
     windows_amd64: sha256:cb39cc9505c78c17a96b4250d116772798486b3c86213c757ce09af0ae4f4029
+  '1.12.2':
+    # https://dl.influxdata.com/influxdb/releases/v1.12.2/influxdb-1.12.2_linux_amd64.tar.gz
+    linux_amd64: sha256:941f2fd674f165343202e6d829c59e799be4161bb2599c956c547101c10e685a
+    # https://dl.influxdata.com/influxdb/releases/v1.12.2/influxdb-1.12.2_linux_arm64.tar.gz
+    linux_arm64: sha256:21df4fa882b80b963fed3de15ed3b4b0b56ba82553ad81b962bd1d2e1ac42eb0
+  '1.12.3':
+    # https://dl.influxdata.com/influxdb/releases/v1.12.3/influxdb-1.12.3_linux_amd64.tar.gz
+    linux_amd64: sha256:5649b7d4b6c4ececd98d3438719300dbf9692c3139e201df1f32fe4b03466cd7
+    # https://dl.influxdata.com/influxdb/releases/v1.12.3/influxdb-1.12.3_linux_arm64.tar.gz
+    linux_arm64: sha256:bba94ae038e4330dd8f17f586d2f52b2ef5d994950cf294e7027d3621f6836f6
+  '1.12.4':
+    # https://dl.influxdata.com/influxdb/releases/v1.12.4/influxdb-1.12.4_linux_amd64.tar.gz
+    linux_amd64: sha256:6c55e15f72321eaff39b9ae1bc8a113082be07045fb4086e481f828af07ddb99
+    # https://dl.influxdata.com/influxdb/releases/v1.12.4/influxdb-1.12.4_linux_arm64.tar.gz
+    linux_arm64: sha256:706437afe29c07e0c86ed4a454fa0cbf621be2cf472a1e7eb146628745a5ced3
+  '1.13.1':
+    # https://dl.influxdata.com/influxdb/releases/v1.13.1/influxdb-1.13.1_linux_amd64.tar.gz
+    linux_amd64: sha256:a8a6e648f5271e3286bc965a2d321c86c6404afaa12ca4bf37c44303e0bf2f52
+    # https://dl.influxdata.com/influxdb/releases/v1.13.1/influxdb-1.13.1_linux_arm64.tar.gz
+    linux_arm64: sha256:ba984cf56eaaf37a5dba89173b82f98e56173751f039424d000ed3e5fe42c056
+  '1.13.2':
+    # https://dl.influxdata.com/influxdb/releases/v1.13.2/influxdb-1.13.2_linux_amd64.tar.gz
+    linux_amd64: sha256:4b1254ebcef8361baab2e0e4313e7e2821d56bea34bc0d5a63c0c2312cdd41c1
+    # https://dl.influxdata.com/influxdb/releases/v1.13.2/influxdb-1.13.2_linux_arm64.tar.gz
+    linux_arm64: sha256:5f334b94cb02c20a063698f25155171013f61f9c6c7deb07e83b825247413f69

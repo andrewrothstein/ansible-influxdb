@@ -5,8 +5,7 @@ trap 'rm -rf "$DIR"' EXIT
 APP=influxdb
 MIRROR=https://dl.influxdata.com/${APP}/releases
 
-# this script covers the 1.8.x archive naming and layout
-# (influxdb-<ver>_<os>_<arch>.<ext> unpacking to influxdb-<ver>-1/)
+# this script covers 1.12 and newer, which have one download directory per version
 dl() {
     ver=$1
     os=$2
@@ -14,7 +13,7 @@ dl() {
     archive_type=${4:-tar.gz}
     platform="${os}_${arch}"
     file="${APP}-${ver}_${platform}.${archive_type}"
-    url="${MIRROR}/${file}"
+    url="${MIRROR}/v${ver}/${file}"
     lfile="${DIR}/${file}"
 
     curl -fsSL --proto '=https' --tlsv1.2 -o "$lfile" "$url"
@@ -33,11 +32,8 @@ dl_ver() {
     printf "  '%s':\n" "$ver"
     dl "$ver" linux amd64
     dl "$ver" linux arm64
-    dl "$ver" linux i386
-    dl "$ver" linux armhf
-    dl "$ver" windows amd64 zip
 }
 
-for v in "${@:-1.8.10}"; do
+for v in "${@:-1.13.2}"; do
     dl_ver "$v"
 done

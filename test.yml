@@ -3,6 +3,14 @@
   hosts: all
   roles:
     - role: '{{ playbook_dir }}'
+  tasks:
+    - name: Executing 'influxd version'
+      ansible.builtin.command: sh -lc 'influxd version'
+      changed_when: false
+      register: influxdb_test_output
+    - name: Output from 'influxd version'
+      ansible.builtin.debug:
+        msg: '{{ influxdb_test_output.stdout }}'
 - name: Testing andrewrothstein.influxdb with a config
   hosts: all
   roles:
@@ -154,3 +162,7 @@
             - TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
           min_version: tls1.2
           max_version: tls1.2
+  tasks:
+    - name: Checking that influxd accepts the config
+      ansible.builtin.command: sh -lc 'influxd config -config /usr/local/influxdb/influxdb.conf'
+      changed_when: false
